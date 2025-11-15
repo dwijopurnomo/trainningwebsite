@@ -1,0 +1,2594 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.122.0">
+    <title>streaming-details </title>
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/album/">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: rgba(0, 0, 0, .1);
+        border: solid rgba(0, 0, 0, .15);
+        border-width: 1px 0;
+        box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+      }
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+      .bi {
+        vertical-align: -.125em;
+        fill: currentColor;
+      }
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+
+        -webkit-overflow-scrolling: touch;
+      }
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+      .bd-mode-toggle .dropdown-menu .active .bi {
+        display: block !important;
+      }
+    </style>  
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+      </symbol>
+    </svg>
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+      <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+              id="bd-theme"
+              type="button"
+              aria-expanded="false"
+              data-bs-toggle="dropdown"
+              aria-label="Toggle theme (auto)">
+        <svg class="bi my-1 theme-icon-active" width="1em" height="1em"><use href="#circle-half"></use></svg>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+            <svg class="bi me-2 opacity-50" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+            Light
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+            <svg class="bi me-2 opacity-50" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+            Dark
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
+            <svg class=" opacity-50" width="1em" height="1em"><use href="#circle-half"></use></svg>
+            Auto
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+      </ul>
+    </div>  
+<header data-bs-theme="dark">
+  <div class="collapse text-bg-dark" id="navbarHeader">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-8 col-md-7 py-4">
+          <h4>About</h4>
+          <p class="text-body-secondary">Add some information about the album below, the author, or any other background context. Make it a few sentences long so folks can pick up some informative tidbits. Then, link them off to some social networking sites or contact information.</p>
+        </div>
+        <div class="col-sm-4 offset-md-1 py-4">
+          <h4>Contact</h4>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white">Follow on Twitter</a></li>
+            <li><a href="#" class="text-white">Like on Facebook</a></li>
+            <li><a href="#" class="text-white">Email me</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a href="#" class="navbar-brand d-flex align-items-center">
+
+        <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" class="me-2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> -->
+
+        <img src="assets/img/LogoRRI2025.png" width="40" height="30">
+        <strong></strong>
+        <p style="margin-left: 15px;"></p><div style="margin-top: 50px"></div>Live Stream </div> 
+      </a>
+      </button>
+    </div>
+  </div>
+</header>
+  <img src="assets/img/LogoRRI2025.png" style="transform: translate(40px,20px);" </a>
+
+<!-- <h1> batas awal logo  RRI Net</h1> -->
+
+<a href="https://www.rri.co.id/stream/video">
+  <img src="assets/img/LogoRRINET2025.png" style="transform: translate(950px,50px); src="width="250" height="75"></a>
+</a>
+<section class="py-3 text-center container">
+    <div class="row py-lg-2">
+
+<!-- <h1> batas akhir RRI Net</h1> -->
+<a href="index.html">Home</a>
+
+
+
+
+<br/>
+<br/>
+<br/>
+<br/>
+        <h1><br><marquee>LIVE AUDIO STREAMING</marquee></b><br/></h1>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/><center>Sudah saatnya berkolaborasi dan mengembangkan layanan siaran melalui Audio Streaming,
+          <br/>
+          karena saat ini dunia informasi serta hiburan, sudah merambah ke dunia Digital. 
+          <br/>
+          Oleh karena itu, kami terus mengembangkan siaran berbasis Audio Streaming,
+          <br/> 
+          guna memberikan informasi dan hiburan kepada masyarakat.</center</b></p>
+        <p>
+    </div>
+  </section>
+  <div class="album py-5 bg-body-tertiary">
+    <div class="container">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+
+  
+              <!-- <h1>BATAS AWAL SETINGAN ISINYA MAS BROOOO wkwkwkwkwkw...</h1>  -->
+
+1. RRI ACEH SINGKIL</text></svg> <body>Pro1 RRI Aceh Singkil. Frek.92,2 MHz
+      <audio src="http://stream-node1.rri.co.id:9136/rriacehsingkilpro1.mp3
+      "controls></audio>
+      <div></div>
+      <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+      <div class="btn-group">
+      </div>
+        </div>
+          </div>
+            </div>
+              </div>
+            <div class="col">
+          <div class="card shadow-sm">
+        <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+          role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+      <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+2. RRI ALOR</text></svg><body>Pro1 RRI Alor. Frek........... MHz
+               <audio src="http://stream-node0.rri.co.id:9041/rrialorpro1.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+               <div class="btn-group">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+    3. RRI AMBON</text></svg><body>Pro1 RRI Ambon. Frek.105.1 MHz
+              <audio src="http://stream-node2.rri.co.id:9315/rriambonpro1.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro2 RRI Ambon. Frek.98.4 MHz
+              <audio src="http://stream-node2.rri.co.id:9315/rriambonpro2.mp3"controls></audio>
+              <div></div>
+              <body>Pro4 RRI Ambon. Frek.90.1 MHz
+              <audio src="http://stream-node2.rri.co.id:9315/rriambonpro4.mp3"controls></audio>
+              <div></div>
+            <div class="card-body">
+              <p class="card-text"></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+ 4. RRI AMPANA</text></svg><body>Pro1 RRI Ampana. Frek.93.0 MHz
+             <audio src="http://stream-node2.rri.co.id:9337/rriampanapro1.mp3
+             "controls></audio>
+            <div class="card-body">
+              <p class="card-text"></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+  5. RRI ATAMBUA</text></svg><body>Pro1 RRI Atambua. Frek.91,5 MHz
+           <audio src="http://stream-node1.rri.co.id:9225/rriatambuapro1.mp3
+           "controls></audio>
+           <div></div>
+           <body>Pro2 RRI Atambua. Frek.99,8 MHz
+           <audio src="http://stream-node1.rri.co.id:9225/rriatambuapro2.mp3
+           "controls></audio>
+           <div></div>
+            <div class="card-body">
+              <p class="card-text"></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+ 6. RRI BANDA ACEH</text></svg><body>Pro1 RRI Banda Aceh. Frek.97,7 MHz
+              <audio src="http://stream-node2.rri.co.id:9214/rribandaacehpro1.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro2 RRI Banda Aceh. Frek.92,6 MHz
+              <audio src="http://stream-node2.rri.co.id:9214/rribandaacehpro2.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro4 RRI Banda Aceh. Frek.88,6 MHz
+              <audio src="http://stream-node2.rri.co.id:9214/rribandaacehpro4.mp3
+              "controls></audio>
+              <div></div>
+              <div class="card-body">
+              <p class="card-text"></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+ 7. RRI BANDAR LAMPUNG</text></svg><body>Pro1 RRI Bandar Lampung. Frek.90,9 MHz
+                    <audio src="http://stream-node1.rri.co.id:9112/rrilampungpro1.mp3
+                    "controls></audio>
+                    <div></div>
+                    <body>Pro2 RRI Bandar Lampung. Frek.92,5 MHz
+                    <audio src="http://stream-node1.rri.co.id:9112/rrilampungpro2.mp3
+                    "controls></audio>
+                    <div></div>
+                    <body>Pro4 RRI Bandar Lampung. Frek.88,5 MHz
+                    <audio src="http://stream-node1.rri.co.id:9112/rrilampungpro4.mp3
+                    "controls></audio>
+                    <div></div>
+            <div class="card-body">
+              <p class="card-text"></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+  8. RRI BANDUNG</text></svg><body>Pro1 RRI Bandung.   Frek.97,6 MHz
+            <audio src="http://stream-node0.rri.co.id:9015/rribandungpro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Bandung.   Frek.96,0 MHz
+            <audio src="http://stream-node0.rri.co.id:9015/rribandungpro2.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro4 RRI Bandung.   Frek.540 Khz
+            <audio src="http://stream-node0.rri.co.id:9015/rribandungpro4.mp3
+            "controls></audio>
+            <div></div>
+            <div class="card-body">
+              <p class="card-text"></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+ 9. RRI BANJARMASIN</text></svg><body>Pro1 RRI Banjarmasin. Frek.97,6 MHz
+            <audio src="http://stream-node0.rri.co.id:9019/rribanjarmasinpro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Banjarmasin.   Frek.95,2 MHz
+            <audio src="http://stream-node0.rri.co.id:9019/rribanjarmasinpro2.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro4 RRI Banjarmasin.   Frek.87,7 MHz
+            <audio src="http://stream-node0.rri.co.id:9019/rribanjarmasinpro4.mp3
+            "controls></audio>
+            <div></div>
+            <div class="card-body">
+            <p class="card-text"></p>
+                <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+  10. RRI BANTEN</text></svg><body>Pro1 RRI Banten.   Frek.94,9 MHz
+               <audio src="http://stream-node0.rri.co.id:9036/rribantenpro1.mp3
+               "controls></audio>
+               <div></div>
+               <body>Pro2 RRI Banten.   Frek.101,6 MHz
+               <audio src="http://stream-node0.rri.co.id:9036/rribantenpro2.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+              <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+   11. RRI BATAM</text></svg><body>Pro1 RRI Batam.   Frek.105,1 & 107,2 MHz
+              <audio src="http://stream-node0.rri.co.id:9125/rribatampro1.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro2 RRI Batam.   Frek.105,5 MHz
+              <audio src="http://stream-node0.rri.co.id:9125/rribatampro2.mp3
+              "controls></audio>
+              <div></div>
+              <div class="card-body">
+              <p class="card-text"></p>
+              <div class="d-flex justify-content-between align-items-center">
+              <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+12. RRI BAUBAU</text></svg><body>Pro1 RRI Baubau.   Frek.99,4 MHz
+            <audio src="http://stream-node1.rri.co.id:9137/rribaubaupro1.mp3
+            "controls></audio>
+            <div></div>
+            <div class="card-body">
+            <p class="card-text"></p>
+            <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+  13. RRI BELITUNG</text></svg><body>Pro1 RRI Belitung.   Frek. ......... MHz
+               <audio src="http://stream-node0.rri.co.id:9020/rribelitungpro1.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+   14. RRI BENGKALIS</text></svg><body>Pro1 RRI Bengkalis.   Frek.90,6 MHz
+                     <audio src="http://stream-node1.rri.co.id:9137/rribengkalispro1.mp3
+                     "controls></audio>
+                     <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+15. RRI BENGKULU</text></svg><body>Pro1 RRI Bengkulu.   Frek.92,5 MHz
+             <audio src="http://stream-node2.rri.co.id:9311/rribengkulupro1.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro2 RRI Bengkulu.   Frek.105,1 MHz
+             <audio src="http://stream-node2.rri.co.id:9311/rribengkulupro2.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro4 RRI Bengkulu.   Frek.91,7 MHz
+             <audio src="http://stream-node2.rri.co.id:9311/rribengkulupro4.mp3
+             "controls></audio>
+             <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+16. RRI BIAK</text></svg><body>Pro1 RRI Biak.   Frek.96,1 MHz
+            <audio src="http://stream-node0.rri.co.id:9117/rribiakpro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Biak.   Frek.94,5 MHz
+            <audio src="http://stream-node0.rri.co.id:9117/rribiakpro2.mp3 "controls></audio>
+            <div></div>
+            <div class="card-body">
+            <p class="card-text"></p>
+            <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+17. RRI BIMA</text></svg><body>Pro1 RRI Bima.   Frek.91,4 MHz
+               <audio src="http://stream-node0.rri.co.id:9120/rribimapro1.mp3
+               "controls></audio>
+               <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+              <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+18. RRI BINTUHAN</text></svg><body>Pro1 RRI Bintuhan.   Frek.98,8 MHz
+              <audio src="http://stream-node2.rri.co.id:9237/rribintuhanpro1.mp3
+              "controls></audio>
+              <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+19. RRI BINTUNI</text></svg><body>Pro1 RRI Bintuni.   Frek.95,9 MHz
+            <audio src="http://stream-node0.rri.co.id:9011/rribintunipro1.mp3
+            "controls></audio>
+            <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+20. RRI BOGOR</text></svg><body>Pro1 RRI Bogor. Frek.102,0 MHz
+               <audio src="http://stream-node2.rri.co.id:9319/rribogorpro1.mp3 "controls></audio>
+               <div></div>
+               <body>Pro2 RRI Bogor.   Frek.106,8 MHz
+               <audio src="http://stream-node2.rri.co.id:9319/rribogorpro2.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+21. RRI BONE</text></svg><body>Pro1 RRI Bone.   Frek.91,0 MHz
+                     <audio src="http://stream-node2.rri.co.id:9237/rribonepro1.mp3
+                     "controls></audio>
+                     <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+22. RRI BOUVENDIGOEL</text></svg><body>Pro1 RRI Bouvendigoel.   Frek.90,3 MHz
+             <audio src="http://stream-node0.rri.co.id:9036/rribouvenpro1.mp3
+             "controls></audio>
+             <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+23. RRI BUKITTINGGI</text></svg><body>Pro1 RRI Bukittiggi.   Frek.97,2 MHz
+                <audio src="http://stream-node1.rri.co.id:9216/rribkttinggipro1.mp3
+                "controls></audio>
+                <div></div>
+                <body>Pro2 RRI Bukittinggi. Frek.94,8 MHz
+                <audio src="http://stream-node1.rri.co.id:9216/rribkttinggipro2.mp3
+                "controls></audio>
+                <div></div>
+                <body>Pro4 RRI Bukittinggi.   Frek.88,9 MHz
+                <audio src="http://stream-node1.rri.co.id:9216/rribkttinggipro4.mp3
+                "controls></audio>
+                <div></div>
+                <div class="card-body">
+                <p class="card-text"></p>
+                <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+24. RRI BULA</text></svg><body>Pro1 RRI Bula.   Frek.88,7 MHz
+               <audio src="http://stream-node0.rri.co.id:9020/rribulapro1.mp3
+               "controls></audio>
+               <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+              <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+25. CANNEL 5</text></svg><body>Channel 5.   Frek.91,7 MHz
+              <audio src="http://stream-node1.rri.co.id:8941/chlima.mp3
+              "controls></audio>
+              <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+ 26. RRI CIREBON</text></svg><body>Pro1 RRI Cirebon.   Frek.94,8 MHz
+            <audio src="http://stream-node2.rri.co.id:9317/rricirebonpro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Cirebon.   Frek.97,5 MHz
+            <audio src="http://stream-node2.rri.co.id:9317/rricirebonpro2.mp3
+            "controls></audio>
+            <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+27. DANGDUT</text></svg><body>Dangdut.   Frek. ......... MHz
+               <audio src="http://stream-node2.rri.co.id:9340/dangdut.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+28. RRI DENPASAR</text></svg><body>Pro1 RRI Denpasar.   Frek.105,2 MHz
+                     <audio src="http://stream-node0.rri.co.id:9021/rridenpasarpro1.mp3
+                     "controls></audio>
+                     <div></div>
+                     <body>Pro2 RRI Denpasar.   Frek.95,3 MHz
+                     <audio src="http://stream-node0.rri.co.id:9021/rridenpasarpro2.mp3
+                     "controls></audio>
+                     <div></div>
+                     <body>Pro4 RRI Denpasaar.   Frek.106,4 MHz
+                     <audio src="http://stream-node0.rri.co.id:9021/rridenpasarpro4.mp3
+                     "controls></audio>
+                     <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+29.RRI ENDE</text></svg><body>Pro1 RRI Ende.   Frek.100,5 MHz
+             <audio src="http://stream-node1.rri.co.id:9223/rriendepro1.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro2 RRI Ende.   Frek.92,2 MHz
+             <audio src="http://stream-node1.rri.co.id:9223/rriendepro2.mp3
+             "controls></audio>
+             <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+30. RRI ENTIKONG</text></svg><body>Pro1 RRI Entikong.   Frek.100,7 MHz
+                <audio src="http://stream-node2.rri.co.id:9236/rrientikongpro1.mp3
+                "controls></audio>
+                <div></div>
+                <div class="card-body">
+                <p class="card-text"></p>
+                <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+31.RRI FAKFAK</text></svg><body>Pro1 RRI Fakfak.   Frek.94,9 MHz
+               <audio src="http://stream-node2.rri.co.id:9321/rrifakfakpro1.mp3
+               "controls></audio>
+               <div></div>
+               <body>Pro2 RRI Fakfak.   Frek.99,0 MHz
+               <audio src="http://stream-node2.rri.co.id:9321/rrifakfakpro2.mp3
+               "controls></audio>
+               <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+              <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+32. RRI GORONTALO</text></svg><body>Pro1 RRI Gorontalo.   Frek.101,8 MHz
+              <audio src="http://stream-node1.rri.co.id:9115/rrigorontalopro1.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro2 RRI Gorontalo.   Frek.92,4 MHz
+              <audio src="http://stream-node1.rri.co.id:9115/rrigorontalopro2.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro4 RRI Gorontalo.   Frek.95,1 MHz
+              <audio src="http://stream-node1.rri.co.id:9115/rrigorontalopro4.mp3
+              "controls></audio>
+              <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+33. RRI GUNUNG SITOLI</text></svg><body>Pro1 RRI Gunung Sitoli.   Frek.96,2 MHz
+            <audio src="http://stream-node1.rri.co.id:9225/rrisitolipro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Gunung Sitoli.   Frek.101,3 MHz
+            <audio src="http://stream-node1.rri.co.id:9225/rrisitolipro2.mp3
+            "controls></audio>
+            <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+34.IKN</text></svg><body>IKN. Frek......... MHz
+               <audio src="http://stream-node2.rri.co.id:9340/ikn.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+35. RRI JAKARTA</text></svg><body>Pro1 RRI Jakarta.   Frek.91,2 MHz
+                     <audio src="http://stream-node1.rri.co.id:9025/rrijakartapro1.mp3
+                     "controls></audio>
+                     <div></div>
+                     <body>Pro2 RRI Jakarta.   Frek.105,0 MHz
+                     <audio src="http://stream-node1.rri.co.id:9025/rrijakartapro2.mp3
+                     "controls></audio>
+                     <div></div>
+                     <body>Pro4 RRI Jakarta.   Frek.92,8 MHz
+                     <audio src="http://stream-node1.rri.co.id:9025/rrijakartapro4.mp3
+                     "controls></audio>
+                     <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+36. RRI JAMBI</text></svg><body>Pro1 RRI Jambi.   Frek.88,5 MHz
+             <audio src="http://stream-node1.rri.co.id:9211/rrijambipro1.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro2 RRI Jambi.   Frek.90,9 MHz
+             <audio src="http://stream-node1.rri.co.id:9211/rrijambipro2.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro4 RRI Jambi.   Frek.99,2 MHz
+             <audio src="http://stream-node1.rri.co.id:9211/rrijambipro4.mp3
+             "controls></audio>
+             <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+37. RRI JAYAPURA</text></svg><body>Pro1 RRI Jayapura.   Frek.97,6 MHz
+                <audio src="http://stream-node0.rri.co.id:9023/rrijayapurapro1.mp3
+                "controls></audio>
+                <div></div>
+                <body>Pro2 RRI Jayapura.   Frek.90,1 MHz
+                <audio src="http://stream-node0.rri.co.id:9023/rrijayapurapro2.mp3
+                "controls></audio>
+                <div></div>
+                <body>Pro4 RRI Jayapura.   Frek.89,3 MHz
+                <audio src="http://stream-node0.rri.co.id:9023/rrijayapurapro4.mp3
+                "controls></audio>
+                <div></div>
+                <div class="card-body">
+                <p class="card-text"></p>
+                <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+38. JAZZ CHANNEL</text></svg><body>Jazz Channel.   Frek. ...... MHz
+               <audio src="http://stream-node2.rri.co.id:9340/jazz.mp3
+               "controls></audio>
+               <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+              <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+39. RRI JEMBER</text></svg><body>Pro1 RRI Jember.   Frek.95,4 MHz
+              <audio src="http://stream-node2.rri.co.id:9340/rrijemberpro1.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro2 RRI Jember.   Frek.89,5 MHz
+              <audio src="http://stream-node2.rri.co.id:9340/rrijemberpro2.mp3
+              "controls></audio>
+              <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+40. RRI KAIMANA</text></svg><body>Pro1 RRI Kaimana.   Frek.99,0 MHz
+            <audio src="http://stream-node1.rri.co.id:9236/rrikaimanapro1.mp3
+            "controls></audio>
+            <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+41. RRI KEDIRI</text></svg><body>Pro1 RRI Kediri.   Frek.100,2 MHz
+               <audio src="http://stream-node1.rri.co.id:9220/rrikediripro1.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+42. RRI KENDARI</text></svg><body>Pro1 RRI Kendari.   Frek.96,7 MHz
+                     <audio src="http://stream-node2.rri.co.id:9313/rrikendaripro1.mp3
+                     "controls></audio>
+                     <div></div>
+                     <body>Pro2 RRI Kendari.   Frek.90,8 MHz
+                     <audio src="http://stream-node2.rri.co.id:9313/rrikendaripro2.mp3
+                     "controls></audio>
+                     <div></div>
+                     <body>Pro4 RRI Kendari.   Frek. 954 Khz MHz
+                     <audio src="http://stream-node2.rri.co.id:9313/rrikendaripro4.mp3
+                     "controls></audio>
+                     <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+43. RRI KUPANG</text></svg><body>Pro1 RRI Kupang.   Frek.94,4 MHz
+             <audio src="http://stream-node2.rri.co.id:9213/rrikupangpro1.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro2 RRI Kupang.   Frek.90,9 MHz
+             <audio src="http://stream-node2.rri.co.id:9213/rrikupangpro2.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro4 RRI Kupang.   Frek.104,3 MHz
+             <audio src="http://stream-node2.rri.co.id:9213/rrikupangpro4.mp3
+             "controls></audio>
+             <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+44. RRI LABUAN BAJO</text></svg><body>Pro1 RRI Labuan Bajo.   Frek.91,70 MHz
+                <audio src="http://stream-node2.rri.co.id:9337/rrilabuanbajopro1.mp3
+                "controls></audio>
+                <div></div>
+                <div class="card-body">
+                <p class="card-text"></p>
+                <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+45. RRI LHOKSEUMAWE</text></svg><body>Pro1 RRI Lhokseumawe. Frek.89,3 MHz
+               <audio src="http://stream-node1.rri.co.id:9140/rrilhokseumawepro1.mp3
+               "controls></audio>
+               <div></div>
+               <body>Pro2 RRI Lhokseumawe.   Frek.95,2 MHz
+               <audio src="http://stream-node1.rri.co.id:9140/rrilhokseumawepro2.mp3
+               "controls></audio>
+               <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+              role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+              <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+46. RRI MADIUN</text></svg><body>Pro1 RRI Madiun.   Frek.99,7 MHz
+              <audio src="http://stream-node2.rri.co.id:9318/rrimadiunpro1.mp3
+              "controls></audio>
+              <div></div>
+              <body>Pro2 RRI Madiun.   Frek.95,2 MHz
+              <audio src="http://stream-node2.rri.co.id:9318/rrimadiunpro2.mp3
+              "controls></audio>
+              <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+47. RRI MAKASSAR</text></svg><body>Pro1 RRI Makassar.   Frek.94,4 MHz
+            <audio src="http://stream-node0.rri.co.id:9022/rrimakasarpro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Makassar.   Frek.96,8 MHz
+            <audio src="http://stream-node0.rri.co.id:9022/rrimakasarpro2.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro5 RRI Makassar.   Frek.........MHz
+              <audio src="http://stream-node0.rri.co.id:9022/rrimakasarpro5.mp3
+              "controls></audio>
+              <div></div>
+            <body>Pro4 RRI Makassar.   Frek.92,5 MHz
+            <audio src="http://stream-node0.rri.co.id:9022/rrimakasarpro4.mp3
+            "controls></audio>
+            <div></div>
+             <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+48. RRI MALANG</text></svg><body>Pro1 RRI Malang.   Frek.94,6 MHz
+               <audio src="http://stream-node2.rri.co.id:9218/rrimalangpro1.mp3
+               "controls></audio>
+               <div></div>
+               <body>Pro2 RRI Malang    Frek.87,9 MHz
+               <audio src="http://stream-node2.rri.co.id:9218/rrimalangpro2.mp3
+               "controls></audio>
+               <div></div>
+               <body>Pro4 RRI Malang     Frek.105,3 MHz
+               <audio src="http://stream-node2.rri.co.id:9218/rrimalangpro4.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+          <div class="card shadow-sm">
+            <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+            role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+ 49. RRI MALINAU</text></svg><body>Pro1 RRI Malinau.    Frek.95,3 MHz
+            <audio src="http://stream-node2.rri.co.id:9237/rrimalinaupro1.mp3"controls></audio>
+            <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+50. RRI MAMUJU</text></svg><body>Pro1 RRI Mamuju    Frek.96,0 MHz
+            <audio src="http://stream-node0.rri.co.id:9020/rrimamujupro1.mp3"controls></audio>
+            <div></div>
+          <body>Pro2 RRI Mamuju.           Frek. ......... MHz
+           <audio src="http://stream-node0.rri.co.id:9020/rrimamujupro2.mp3"controls></audio>
+           <div></div>
+           <div class="card-body">
+           <p class="card-text"></p>
+           <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+51. RRI MANADO</text></svg><body>Pro1 RRI Manado.   Frek.94,5 MHz
+             <audio src="http://stream-node1.rri.co.id:9040/rrimanadopro1.mp3"controls></audio>
+             <div></div>
+            <body>Pro2 RRI Manado.    Frek.97,7 MHz
+             <audio src="http://stream-node1.rri.co.id:9040/rrimanadopro2.mp3"controls></audio>
+             <div></div>
+              <body>Pro4 RRI  Manado.   Frek.88,6 MHz
+               <audio src="http://stream-node1.rri.co.id:9040/rrimanadopro4.mp3"controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text"></p>
+               <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card shadow-sm">
+        <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+        role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+        <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+52. RRI MANOKWARI</text></svg><body>Pro1 RRI Manokwari.   Frek.94,3 MHz
+                 <audio src="http://stream-node1.rri.co.id:9024/rrimanokwaripro1.mp3"controls></audio>
+      <div></div>
+      <body>Pro2 RRI Manokwari.   Frek.97,8 MHz
+      <audio src="http://stream-node1.rri.co.id:9024/rrimanokwaripro2.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro4 RRI Manokwari.   Frek.96,7 MHz
+      <audio src="http://stream-node1.rri.co.id:9024/rrimanokwaripro4.mp3
+      "controls></audio>
+      <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+53. RRI MATARAM</text></svg><body>Pro1 RRI Mataram.   Frek.89,2 & 92,7 MHz
+     <audio src="http://stream-node1.rri.co.id:9113/rrimatarampro1.mp3
+     "controls></audio>
+     <div></div>
+     <body>Pro2 RRI Mataram.   Frek.104,2 MHz
+     <audio src="http://stream-node1.rri.co.id:9113/rrimatarampro2.mp3
+     "controls></audio>
+     <div></div>
+     <body>Pro4 RRI Mataram.   Frek.103,4 MHz
+     <audio src="http://stream-node1.rri.co.id:9113/rrimatarampro4.mp3
+     "controls></audio>
+     <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+54.  RRI MEDAN</text></svg><body>Pro1 RRI Medan.   Frek.94,3 MHz
+   <audio src="http://stream-node0.rri.co.id:9011/rrimedanpro1.mp3
+   "controls></audio>
+   <div></div>
+   <body>Pro2 RRI Medan.   Frek.92,4 MHz
+   <audio src="http://stream-node0.rri.co.id:9011/rrimedanpro2.mp3
+   "controls></audio>
+   <div></div>
+   <body>Pro4 RRI Medan.   Frek.88,4 MHz
+   <audio src="http://stream-node0.rri.co.id:9011/rrimedanpro4.mp3
+   "controls></audio>
+   <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+55. MEMORI</text></svg><body>Pro1 RRI Memori. Frek....... MHz
+      <audio src="http://stream-node2.rri.co.id:9340/memori.mp3
+      "controls></audio>
+      <div></div>
+      <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+56. RRI MERAUKE</text></svg><body>Pro1 RRI Merauke.   Frek.95,2 MHz
+            <audio src="http://stream-node1.rri.co.id:9136/rrimeraukepro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Merauke.   Frek.96,8 MHz
+            <audio src="http://stream-node1.rri.co.id:9136/rrimeraukepro2.mp3
+            "controls></audio>
+            <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+57. RRI MEULABOH</text></svg><body>Pro1 RRI Meulaboh.    Frek.97,0 MHz
+    <audio src="http://stream-node2.rri.co.id:9325/rrimeulabohpro1.mp3
+    "controls></audio>
+    <div></div>
+    <body>Pro2 RRI Meulaboh.   Frek.90.3 MHz
+    <audio src="http://stream-node2.rri.co.id:9325/rrimeulabohpro2.mp3
+    "controls></audio>
+    <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+58. RRI NABIRE</text></svg><body>Pro1 RRI Nabire.   Frek.96,8 & 97,6 MHz (FM) 729 MHz (MW)
+       <audio src="http://stream-node0.rri.co.id:9122/rrinabirepro1.mp3
+       "controls></audio>
+       <div></div>
+       <body>Pro2 RRI Nabire.   Frek.90,1 MHz
+       <audio src="http://stream-node0.rri.co.id:9122/rrinabirepro2.mp3
+       "controls></audio>
+       <div></div>
+       <div class="card-body">
+       <p class="card-text"></p>
+       <div class="d-flex justify-content-between align-items-center">
+       <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+59. RRI NIAS SELATAN</text></svg><body>Pro1 RRI Nias Selatan.   Frek.93,1 MHz
+      <audio src="http://stream-node1.rri.co.id:9220/rriniasselatanpro1.mp3
+      "controls></audio>
+      <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+60. RRI NUNUKAN</text></svg><body>Pro1 RRI Nunukan.   Frek.96,3 MHz
+     <audio src="http://stream-node2.rri.co.id:9336/rrinunukanpro1.mp3
+     "controls></audio>
+     <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+61. RRI PADANG</text></svg><body>Pro1 RRI Padang.   Frek.97,5 MHz
+   <audio src="http://stream-node0.rri.co.id:9111/rripadangpro1.mp3
+   "controls></audio>
+   <div></div>
+   <body>Pro2 RRI Padang.   Frek.90,8 MHz
+   <audio src="http://stream-node0.rri.co.id:9111/rripadangpro2.mp3
+   "controls></audio>
+   <div></div>
+   <body>Pro4 RRI Padang.   Frek.92,4 MHz
+   <audio src="http://stream-node0.rri.co.id:9111/rripadangpro4.mp3
+   "controls></audio>
+   <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+62. RRI PALANGKARAYA</text></svg><body>Pro1 RRI Palangkaraya.   Frek.95,9 MHz
+      <audio src="http://stream-node2.rri.co.id:9312/rripalangkarayapro1.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro2 RRI Palangkaraya.   Frek.92,4 MHz
+      <audio src="http://stream-node2.rri.co.id:9312/rripalangkarayapro2.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro4 RRI Palangkaraya.   Frek.95,1 MHz
+      <audio src="http://stream-node2.rri.co.id:9312/rripalangkarayapro4.mp3
+      "controls></audio>
+      <div></div>
+      <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+63. RRI PALEMBANG</text></svg><body>Pro1 RRI Palembang.   Frek.92,4 MHz
+            <audio src="http://stream-node0.rri.co.id:9013/rripalembangpro1.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro2 RRI Palembang.   Frek.91,6 MHz
+            <audio src="http://stream-node0.rri.co.id:9013/rripalembangpro2.mp3
+            "controls></audio>
+            <div></div>
+            <body>Pro4 RRI Palembang.   Frek.88,4 MHz
+            <audio src="http://stream-node2.rri.co.id:9315/rriambonpro4.mp3"controls></audio>
+            <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+64. RRI PALU</text></svg><body>Pro1 RRI Palu.   Frek.90,8 MHz
+    <audio src="http://stream-node1.rri.co.id:9114/rripalupro1.mp3
+    "controls></audio>
+    <div></div>
+    <body>Pro2 RRI Palu.   Frek.105,0 MHz
+    <audio src="http://stream-node1.rri.co.id:9114/rripalupro2.mp3
+    "controls></audio>
+    <div></div>
+    <body>Pro4 RRI Palu.   Frek.97,5 MHz
+    <audio src="http://stream-node1.rri.co.id:9114/rripalupro4.mp3
+    "controls></audio>
+    <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+65. RRI PEKANBARU</text></svg><body>Pro1 RRI Pekanbaru. Frek.99,1 MHz
+       <audio src="http://stream-node0.rri.co.id:9012/rripekanbarupro1.mp3
+       "controls></audio>
+       <div></div>
+       <body>Pro2 RRI Pekanbaru.   Frek.88,4 MHz
+       <audio src="http://stream-node0.rri.co.id:9012/rripekanbarupro2.mp3
+       "controls></audio>
+       <div></div>
+       <body>Pro4 RRI Pekanbaru.   Frek.95,9 MHz
+       <audio src="http://stream-node0.rri.co.id:9012/rripekanbarupro4.mp3
+       "controls></audio>
+       <div></div>
+       <div class="card-body">
+       <p class="card-text"></p>
+       <div class="d-flex justify-content-between align-items-center">
+       <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+66. RRI PONTIANAK</text></svg><body>Pro1 RRI Pontianak.   Frek.104,2 MHz
+      <audio src="http://stream-node1.rri.co.id:9212/rripontianakpro1.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro2 RRI Pontianak.   Frek.101,8 MHz
+      <audio src="http://stream-node1.rri.co.id:9212/rripontianakpro2.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro4 RRI Pontianak.   Frek.94,3 MHz
+      <audio src="http://stream-node1.rri.co.id:9212/rripontianakpro4.mp3
+      "controls></audio>
+      <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+67. RRI PRO3</text></svg><body>RRI Pro3.   Frek.88,8 MHz
+     <audio src="http://stream-node0.rri.co.id:9014/kbrn.mp3
+     "controls></audio>
+     <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+68. RRI PURWOKERTO</text></svg><body>Pro1 RRI Purwokerto. Frek.93,1 - 107,3 - 89,2 MHz & 756 Khz
+   <audio src="http://stream-node0.rri.co.id:9119/rripurwokertopro1.mp3
+   "controls></audio>
+   <div></div>
+   <body>Pro2 RRI Purwokerto.   Frek.99.0 MHz
+   <audio src="http://stream-node0.rri.co.id:9119/rripurwokertopro2.mp3
+   "controls></audio>
+   <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+69. RRI RANAI</text></svg><body>Pro1 RRI Ranai. Frek.105,9 MHz
+      <audio src="http://stream-node0.rri.co.id:9124/rriranaipro1.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro2 RRI Ranai.   Frek. 99,2 MHz
+      <audio src="http://stream-node0.rri.co.id:9124/rriranaipro2.mp3
+      "controls></audio>
+      <div></div>
+      <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+70. RRI ROTE</text></svg><body>Pro1 RRI Rote.   Frek.92,5 MHz
+            <audio src="http://stream-node0.rri.co.id:9120/rrirotepro1.mp3
+            "controls></audio>
+            <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+71. RRI RIMBA RAYA</text></svg><body>Pro1 RRI Rimba Raya.   Frek.90,1 MHz
+    <audio src="http://stream-node0.rri.co.id:9041/rririmbarayapro1.mp3
+    "controls></audio>
+    <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+72. RRI SABANG</text></svg><body>Pro1 RRI Sabang.   Frek.94,0 MHz
+       <audio src="http://stream-node1.rri.co.id:9236/rrisabangpro1.mp3
+       "controls></audio>
+       <div></div>
+       <div class="card-body">
+       <p class="card-text"></p>
+       <div class="d-flex justify-content-between align-items-center">
+       <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+73. RRI SAMARINDA</text></svg><body>Pro1 RRI Samarinda.        Frek.97,6 MHz
+      <audio src="http://stream-node1.rri.co.id:9116/rrisamarindapro1.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro2 RRI Samarinda.   Frek.88,5 MHz
+      <audio src="http://stream-node1.rri.co.id:9116/rrisamarindapro2.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro4 RRI Samarinda.   Frek.98,4 MHz
+      <audio src="http://stream-node1.rri.co.id:9116/rrisamarindapro4.mp3
+      "controls></audio>
+      <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+74. RRI SAMBAS</text></svg><body>Pro1 RRI Sambas.   Frek.97,7 MHz
+     <audio src="http://stream-node1.rri.co.id:9141/rrisambaspro1.mp3
+     "controls></audio>
+     <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+75. RRI SAMPANG</text></svg><body>Pro1 RRI Sampang.   Frek.100,8 MHz
+   <audio src="http://stream-node1.rri.co.id:9137/rrisampangpro1.mp3
+   "controls></audio>
+   <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+76. RRI SANGGAU</text></svg><body>Pro1 RRI Sanggau.   Frek.97,0 MHz
+      <audio src="http://stream-node2.rri.co.id:9320/rrisanggaupro1.mp3
+      "controls></audio>
+      <div></div>
+      <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+77. RRI SAUMLAKI</text></svg><body>Pro1 RRI Saumlaki.   Frek.97,6 MHz
+            <audio src="http://stream-node2.rri.co.id:9337/rrisaumlakipro1.mp3
+            "controls></audio>
+            <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+78. RRI SEMARANG</text></svg><body>Pro1 RRI Semarang.  Frek.89,0 MHz
+    <audio src="http://stream-node0.rri.co.id:9016/rrisemarangpro1.mp3
+    "controls></audio>
+    <div></div>
+    <body>Pro2 RRI Semarang.   Frek.95,3 MHz
+    <audio src="http://stream-node0.rri.co.id:9016/rrisemarangpro2.mp3
+    "controls></audio>
+    <div></div>
+    <body>Pro4 RRI Semarang.   Frek.88,2 MHz
+    <audio src="http://stream-node0.rri.co.id:9016/rrisemarangpro4.mp3
+    "controls></audio>
+    <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+79. RRI SENDAWAR</text></svg><body>Pro1 RRI Sendawar.   Frek.103,3 MHz
+       <audio src="http://stream-node1.rri.co.id:9220/rrisendawarpro1.mp3
+       "controls></audio>
+       <div></div>
+       <div class="card-body">
+       <p class="card-text"></p>
+       <div class="d-flex justify-content-between align-items-center">
+       <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+80. RRI SERUI</text></svg><body>Pro1 RRI Serui.   Frek.96,4 MHz
+      <audio src="http://stream-node1.rri.co.id:9222/rriseruipro1.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro2 RRI Serui.   Frek.101,5 MHz
+      <audio src="http://stream-node1.rri.co.id:9222/rriseruipro2.mp3
+      "controls></audio>
+      <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+81. RRI SIBOLGA</text></svg><body>Pro1 RRI Sibolga.   Frek.97,2 MHz
+     <audio src="http://stream-node0.rri.co.id:9121/rrisibolgapro1.mp3
+     "controls></audio>
+     <div></div>
+     <body>Pro2 RRI Sibolga.   Frek.94,8 MHz
+     <audio src="http://stream-node0.rri.co.id:9121/rrisibolgapro2.mp3
+     "controls></audio>
+     <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+82. RRI SINGARAJA</text></svg><body>Pro1 RRI Singaraja.   Frek.97,9 MHz
+   <audio src="http://stream-node2.rri.co.id:9240/rrisingarajapro1.mp3
+   "controls></audio>
+   <div></div>
+   <body>Pro2 RRI Singaraja.   Frek.105,4MHz
+   <audio src="http://stream-node2.rri.co.id:9240/rrisingarajapro2.mp3
+   "controls></audio>
+   <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+83. RRI SINTANG></svg><body>Pro1 RRI SINTANG    Frek.102,5 - 102,5 MHz
+      <audio src="http://stream-node0.rri.co.id:9123/rrisintangpro1.mp3"controls></audio>
+      <div></div>
+      <body>Pro2 RRI SINTANG.   Frek.90,7 MHz
+      <audio src="http://stream-node0.rri.co.id:9123/rrisintangpro2.mp3"controls></audio>
+      <div></div>
+      <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+84. RRI SORONG</text></svg><body>Pro1 RRI Sorong    Frek.102,6 MHz
+            <audio src="http://stream-node1.rri.co.id:9217/rrisorongpro1.mp3"controls></audio>
+            <div></div>
+            <body>Pro2 RRI Sorong.   Frek.96,7 MHz
+            <audio src="http://stream-node1.rri.co.id:9217/rrisorongpro2.mp3"controls></audio>
+            <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+85. RRI SUMBA</text></svg><body>Pro1 RRI Sumba.   Frek.96,9 MHz
+    <audio src="http://stream-node0.rri.co.id:9041/rrisumbapro1.mp3"controls></audio>
+    <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+86. RRI SUMENEP</text></svg><body>Pro1 RRI Sumenep.     Frek.101,3MHz
+       <audio src="http://stream-node0.rri.co.id:9118/rrisumeneppro1.mp3"controls></audio>
+       <div></div>
+       <body>Pro2 RRI Sumenep    Frek.94,6 MHz
+       <audio src="http://stream-node0.rri.co.id:9118/rrisumeneppro2.mp3"controls></audio>
+       <div></div>
+       <div class="card-body">
+       <p class="card-text"></p>
+       <div class="d-flex justify-content-between align-items-center">
+       <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+87. RRI SUNGAILIAT</text></svg><body>Pro1 RRI Sungailiat.   Frek.96,4 MHz
+      <audio src="http://stream-node2.rri.co.id:9314/rrisngliatpro1.mp3"controls></audio>
+      <div></div>
+      <body>Pro2 RRI Sungailiat.   Frek.105,5 MHz
+      <audio src="http://stream-node2.rri.co.id:9314/rrisngliatpro2.mp3"controls></audio>
+      <div></div>
+      <body>Pro4 RRI Sungailiat.   Frek.103,9 MHz
+      <audio src="http://stream-node2.rri.co.id:9314/rrisngliatpro4.mp3"controls></audio>
+      <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+88. RRI SUNGAIPENUH</text></svg><body>Pro1 RRI Sungaipenuh.   Frek.96,7 MHz
+     <audio src="http://stream-node0.rri.co.id:9014/rrisngpenuhpro1.mp3"controls></audio>
+     <div></div>
+     <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+89. RRI SURABAYA</text></svg><body>Pro1 RRI Surabaya.    Frek.99,2 MHz
+   <audio src="http://stream-node0.rri.co.id:9018/rrisurabayapro1.mp3"controls></audio>
+   <div></div>
+   <body>Pro2 RRI Surabaya   Frek.95,2 MHz
+   <audio src="http://stream-node2.rri.co.id:9315/rriambonpro2.mp3"controls></audio>
+   <div></div>
+   <body>Pro4 RRI Surabaya.   Frek.585 Khz
+   <audio src="http://stream-node0.rri.co.id:9018/rrisurabayapro4.mp3"controls></audio>
+   <div></div>
+    <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+90. RRI SURAKARTA</text></svg><body>Pro1 RRI Surakarta.   Frek.101,0 MHz
+      <audio src="http://stream-node1.rri.co.id:9219/rrisurakartapro1.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro2 RRI Surakarta.   Frek.105,5 MHz
+      <audio src="http://stream-node1.rri.co.id:9219/rrisurakartapro2.mp3
+      "controls></audio>
+      <div></div>
+      <body>Pro4 RRI Surakarta.    Frek.95,2 MHz
+      <audio src="http://stream-node1.rri.co.id:9219/rrisurakartapro4.mp3
+      "controls></audio>
+      <div></div>
+      <div class="card-body">
+      <p class="card-text">.</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+91. RRI TAHUNA</text></svg><body>Pro1 RRI Tahuna.   Frek.105,4 - 99,5 MHz
+    <audio src="http://stream-node2.rri.co.id:9316/rritahunapro1.mp3
+    "controls></audio>
+    <div></div>
+    <body>Pro2 RRI Tahuna.    Frek.92,0 MHz
+    <audio src="http://stream-node2.rri.co.id:9316/rritahunapro2.mp3
+    "controls></audio>
+    <div></div>
+    <div class="card-body">
+      <p class="card-text"></p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+  <div class="card shadow-sm">
+    <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+    role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+    <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+92. RRI TAKENGON</text></svg><body>Pro1 RRI  Takengon.   Frek.93,0 MHz
+       <audio src="http://stream-node1.rri.co.id:9111/rritakengonpro1.mp3"controls></audio>
+       <div></div>
+       <div class="card-body">
+       <p class="card-text"></p>
+       <div class="d-flex justify-content-between align-items-center">
+       <div class="btn-group">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="col">
+ <div class="card shadow-sm">
+   <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+   role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+   <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+   <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+93. RRI TALAUD</text></svg><body>Pro1 RRI Talaud.   Frek.101,2 MHz
+       <audio src="http://stream-node0.rri.co.id:9011/rritalaudpro1.mp3
+       "controls></audio>
+       <div></div>
+       <div class="card-body">
+       <p class="card-text">.</p>
+       <div class="d-flex justify-content-between align-items-center">
+         <div class="btn-group">
+         </div>
+       </div>
+     </div>
+   </div>
+ </div>
+ <div class="col">
+   <div class="card shadow-sm">
+     <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+94. RRI TANJUNGBALAI</text></svg><body>Pro1 RRI Tanjungbalai.   Frek.99,7 MHz
+         <audio src="http://stream-node2.rri.co.id:9320/rritjbalaipro1.mp3
+         "controls></audio>
+         <div></div>
+         <div class="card-body">
+         <p class="card-text">.</p>
+         <div class="d-flex justify-content-between align-items-center">
+           <div class="btn-group">
+           </div>
+         </div>
+       </div>
+     </div>
+   </div>
+   <div class="col">
+     <div class="card shadow-sm">
+       <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+       role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+       <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+       <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+95. RRI TANJUNGPINANG</text></svg><body>Pro1 RRI Tanjungpinang.       Frek.98,3 - 103,5 & 97,5 MHz
+           <audio src="http://stream-node2.rri.co.id:9221/rritjpinangpro1.mp3
+           "controls></audio>
+           <div></div>
+           <body>Pro2 RRI Tanjungpinang.   Frek.92,1MHz
+           <audio src="http://stream-node2.rri.co.id:9221/rritjpinangpro2.mp3
+           "controls></audio>
+           <div></div>
+           <body>Pro4 RRI Tanjungpinang.    Frek.101,3 MHz
+           <audio src="http://stream-node2.rri.co.id:9221/rritjpinangpro4.mp3
+           "controls></audio>
+           <div></div>
+           <div class="card-body">
+           <p class="card-text">.</p>
+           <div class="d-flex justify-content-between align-items-center">
+             <div class="btn-group">
+             </div>
+           </div>
+         </div>
+       </div>
+     </div>
+     <div class="col">
+       <div class="card shadow-sm">
+         <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+         role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+         <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+         <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+96. RRI TARAKAN</text></svg><body>Pro1 RRI Tarakan.   Frek.97,9 - 99,9 MHz & 1350 Khz
+             <audio src="http://stream-node2.rri.co.id:9323/rritarakanpro1.mp3
+             "controls></audio>
+             <div></div>
+             <body>Pro2 RRI Tarakan.   Frek.107 MHz
+             <audio src="http://stream-node2.rri.co.id:9323/rritarakanpro2.mp3
+             "controls></audio>
+             <div></div>
+             <div class="card-body">
+             <p class="card-text">.</p>
+             <div class="d-flex justify-content-between align-items-center">
+               <div class="btn-group">
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+       <div class="col">
+         <div class="card shadow-sm">
+           <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+           role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+           <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+           <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+97. RRI TEMINABUAN</text></svg><body>Pro1 RRI Teminabuan.   Frek......... MHz
+               <audio src="http://stream-node2.rri.co.id:9324/rriterminabuanpro1.mp3
+               "controls></audio>
+               <div></div>
+               <div class="card-body">
+               <p class="card-text">.</p>
+               <div class="d-flex justify-content-between align-items-center">
+                 <div class="btn-group">
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+         <div class="col">
+           <div class="card shadow-sm">
+             <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+             role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+             <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+             <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+98. RRI TERNATE</text></svg><body>Pro1 RRI Ternate.   Frek.101,8 MHz
+                 <audio src="http://stream-node2.rri.co.id:9215/rriternatepro1.mp3
+                 "controls></audio>
+                 <div></div>
+                 <body>Pro2 RRI Ternate.   Frek.96,7 MHz
+                 <audio src="http://stream-node2.rri.co.id:9215/rriternatepro2.mp3
+                 "controls></audio>
+                 <div></div>
+                 <body>Pro4 RRI Ternate.    Frek.95,1 MHz
+                 <audio src="http://stream-node2.rri.co.id:9215/rriternatepro4.mp3
+                 "controls></audio>
+                 <div></div>
+                 <div class="card-body">
+                 <p class="card-text">.</p>
+                 <div class="d-flex justify-content-between align-items-center">
+                   <div class="btn-group">
+                   </div>
+                 </div>
+               </div>
+             </div>
+           </div>
+           <div class="col">
+             <div class="card shadow-sm">
+               <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+               role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+               <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+               <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+99. RRI TOLITOLI</text></svg><body>Pro1 RRI Tolitoli.   Frek.102,0 MHz
+                   <audio src="http://stream-node2.rri.co.id:9324/rritolitolipro1.mp3
+                   "controls></audio>
+                   <div></div>
+                   <body>Pro2 RRI Tolitoli.   Frek.96,9 MHz
+                   <audio src="http://stream-node2.rri.co.id:9324/rritolitolipro2.mp3
+                   "controls></audio>
+                   <div></div>
+                   <div class="card-body">
+                   <p class="card-text">.</p>
+                   <div class="d-flex justify-content-between align-items-center">
+                     <div class="btn-group">
+                     </div>
+                   </div>
+                 </div>
+               </div>
+             </div>
+             <div class="col">
+               <div class="card shadow-sm">
+                 <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+                 role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+                 <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+                 <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+100. RRI TUAL</text></svg><body>Pro1 RRI Tual.   Frek.103,6 MHz
+                     <audio src="http://stream-node2.rri.co.id:9322/rritualpro1.mp3
+                     "controls></audio>
+                     <div></div>
+                     <body>Pro2 RRI Tual.   Frek.94,5 MHz
+                     <audio src="http://stream-node2.rri.co.id:9322/rritualpro2.mp3
+                     "controls></audio>
+                     <div></div>
+                     <div class="card-body">
+                     <p class="card-text">.</p>
+                     <div class="d-flex justify-content-between align-items-center">
+                       <div class="btn-group">
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+               </div>
+               <div class="col">
+                 <div class="card shadow-sm">
+                   <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+                   role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+                   <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+                   <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+101. RRI TUBAN</text></svg><body>Pro1 RRI Tuban.    Frek.87,9 MHz
+                       <audio src="http://stream-node1.rri.co.id:9141/rritubanpro1.mp3
+                       "controls></audio>
+                       <div></div>
+                       <div class="card-body">
+                       <p class="card-text">.</p>
+                       <div class="d-flex justify-content-between align-items-center">
+                         <div class="btn-group">
+                         </div>
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+                 <div class="col">
+                   <div class="card shadow-sm">
+                     <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+                     role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+                     <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+                     <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+102. Voice of Indonesia</text></svg><body>VOI.   Frek...... MHz
+                         <audio src="http://stream-node0.rri.co.id:9125/voi.mp3
+                         "controls></audio>
+                         <div></div>
+                         <div class="card-body">
+                         <p class="card-text">.</p>
+                         <div class="d-flex justify-content-between align-items-center">
+                           <div class="btn-group">
+                           </div>
+                         </div>
+                       </div>
+                     </div>
+                   </div>
+                   <div class="col">
+                     <div class="card shadow-sm">
+                       <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+                       role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+                       <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+                       <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+103. RRI WAMENA</text></svg><body>Pro1 RRI Wamena.   Frek.97,1 MHz
+                           <audio src="http://stream-node1.rri.co.id:9224/rriwamenapro1.mp3
+                           "controls></audio>
+                           <div></div>
+                           <body>Pro2 RRI Wamena.   Frek.96,3 MHz
+                           <audio src="http://stream-node1.rri.co.id:9224/rriwamenapro2.mp3
+                           "controls></audio>
+                           <div></div>
+                           <div class="card-body">
+                           <p class="card-text">.</p>
+                           <div class="d-flex justify-content-between align-items-center">
+                             <div class="btn-group">
+                             </div>
+                           </div>
+                         </div>
+                       </div>
+                     </div>
+                     <div class="col">
+                       <div class="card shadow-sm">
+                         <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+                         role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+                         <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+                         <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+104. RRI WAYKANAN</text></svg><body>Pro1 RRI Waykanan.   Frek.103,6 MHz
+                             <audio src="http://stream-node2.rri.co.id:9237/rriwaykanapro1.mp3
+                             "controls></audio>
+                             <div></div>
+                             <div class="card-body">
+                             <p class="card-text">.</p>
+                             <div class="d-flex justify-content-between align-items-center">
+                               <div class="btn-group">
+                               </div>
+                             </div>
+                           </div>
+                         </div>
+                       </div>
+                       <div class="col">
+                         <div class="card shadow-sm">
+                           <svg class="bd-placeholder-img card-img-top" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" 
+                           role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false">
+                           <title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+                           <text x="50%" y="50%" fill="#eceeef" dy=".3em">
+105. RRI YOGYAKARTA</text></svg><body>Pro1 RRI Yogyakarta.   Frek.91,1 MHz
+                               <audio src="http://stream-node0.rri.co.id:9017/rrijogjapro1.mp3
+                               "controls></audio>
+                               <div></div>
+                               <body>Pro2 RRI Yogyakarta.   Frek.102,5 MHz
+                               <audio src="http://stream-node0.rri.co.id:9017/rrijogjapro2.mp3
+                               "controls></audio>
+                               <div></div>
+                               <body>Pro4 RRI Yogyakarta.   Frek.106,6 MHz
+                               <audio src="http://stream-node0.rri.co.id:9017/rrijogjapro4.mp3
+                               "controls></audio>
+                               <div></div>
+                               <div class="card-body">
+                               <p class="card-text">.</p>
+                               <div class="d-flex justify-content-between align-items-center">
+                                 <div class="btn-group">
+                                 </div>
+                               </div>
+                             </div>
+                           </div>
+                         </div>
+                         <div class="col">
+
+<!-- <h1>BATAS AKHIR SETINGAN ISINYA BRO wkwkwkwkwkw...</h1>  -->
+
+<div class="card-body">
+<p class="card-text"></p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+              </div>
+                   </div>
+                     </div>
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+        </main>
+<footer class="text-body-secondary py-5">
+<div class="container">
+<p class="float-end mb-1">
+<a href="#">Kembali ke Atas</a>
+<footer><center> Create by <a href="https://www.instagram.com/dellybdg">Dwijo Purnomo@2025</a></center></footer>
+</p>
+</body>
+</html>
